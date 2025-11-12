@@ -1,0 +1,329 @@
+/* --- 1. VARIABEL CSS (Palet Warna Pink) --- */
+/* Menggunakan variabel mempermudah perubahan tema di masa depan. */
+:root {
+    --color-pink-primary: #FF69B4;    /* Hot Pink - Aksen Utama */
+    --color-pink-secondary: #FDD8E3;  /* Blush Pink - Latar Belakang Terang */
+    --color-pink-accent: #FF007F;     /* Rose - Hover/Penekanan */
+    --color-text-dark: #222222;       /* Teks Gelap - Untuk keterbacaan */
+    --color-bg-light: #FFFFFF;        /* Latar Belakang Bersih */
+    --color-bg-dark: #1A1A1A;         /* Footer/Latar Belakang Kontras */
+
+    --spacing-lg: 5rem;
+    --spacing-md: 3rem;
+    --spacing-sm: 1.5rem;
+    --font-heading: 'Poppins', sans-serif;
+}
+
+/* --- 2. RESET DAN DASAR --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Model kotak yang lebih intuitif */
+}
+
+body {
+    font-family: var(--font-heading);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    background-color: var(--color-bg-light);
+    /* Mengurangi ukuran font di mobile */
+    font-size: 16px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-pink-primary);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-pink-accent);
+}
+
+/* Judul Umum */
+h1, h2, h3 {
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+.section h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-pink-accent);
+}
+
+/* --- 3. NAVIGASI (HEADER) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--color-bg-light);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Z-index tinggi agar header selalu di atas */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-pink-accent);
+}
+
+nav a {
+    margin-left: var(--spacing-sm);
+    font-weight: 600;
+    /* Reset warna link navigasi agar sama dengan teks body, kecuali saat hover */
+    color: var(--color-text-dark); 
+}
+
+/* --- 4. Tombol (Button Styling) --- */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer; /* Menandakan elemen dapat diklik */
+}
+
+.primary-btn {
+    background-color: var(--color-pink-primary);
+    color: var(--color-bg-light);
+}
+
+.primary-btn:hover {
+    background-color: var(--color-pink-accent);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border-color: var(--color-pink-primary);
+    color: var(--color-pink-primary);
+}
+
+.secondary-btn:hover {
+    background-color: var(--color-pink-secondary);
+    border-color: var(--color-pink-accent);
+    color: var(--color-pink-accent);
+}
+
+/* --- 5. TATA LETAK BAGIAN (SECTION) --- */
+.section {
+    padding: var(--spacing-lg) 5%;
+    text-align: center;
+}
+
+.pink-bg {
+    background-color: var(--color-pink-secondary);
+}
+
+/* --- 6. HERO (BERANDA) --- */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-pink-secondary);
+    padding: var(--spacing-lg) 5%;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    width: 100%;
+    text-align: left;
+    gap: var(--spacing-md);
+}
+
+.hero-content {
+    flex-basis: 60%; /* Menggunakan flex-basis untuk kontrol ukuran */
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+    color: #555;
+}
+
+.hero-image-container {
+    flex-basis: 35%;
+    display: flex;
+    justify-content: center;
+}
+
+.avatar-hero {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--color-pink-primary);
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+}
+
+/* --- 7. TENTANG SAYA (ABOUT) --- */
+.about-flex-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.about-content {
+    flex: 2;
+}
+
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.avatar-about {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 5px 5px 0 0 var(--color-pink-accent);
+}
+
+/* --- 8. PROYEK (PROJECTS) --- */
+.projects-grid {
+    display: grid;
+    /* Menggunakan auto-fit agar grid responsif secara otomatis */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-sm);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.project-card {
+    background-color: var(--color-bg-light);
+    padding: var(--spacing-sm);
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+}
+
+.project-card h3 {
+    color: var(--color-pink-primary);
+    margin-bottom: 0.5rem;
+}
+
+.tech-stack span {
+    display: inline-block;
+    background-color: var(--color-pink-secondary);
+    color: var(--color-text-dark);
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    margin-right: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.project-link {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+/* --- 9. KONTAK --- */
+.contact-links {
+    margin-top: var(--spacing-sm);
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+/* --- 10. FOOTER --- */
+footer {
+    text-align: center;
+    padding: 1.5rem 5%;
+    background-color: var(--color-bg-dark);
+    color: var(--color-pink-secondary);
+    font-size: 0.9rem;
+}
+
+/* --- 11. MEDIA QUERIES (Responsif untuk Mobile) --- */
+@media (max-width: 768px) {
+    /* Mengurangi jarak di mobile */
+    .section {
+        padding: var(--spacing-md) 5%;
+    }
+
+    /* Header di Mobile */
+    header {
+        flex-direction: column;
+        padding: 1rem 5%;
+    }
+    nav {
+        margin-top: 1rem;
+        display: flex;
+        flex-wrap: wrap; /* Memungkinkan link turun baris jika terlalu banyak */
+        justify-content: center;
+    }
+    nav a {
+        margin: 0.2rem 0.5rem;
+    }
+
+    /* Hero di Mobile (Kolom jadi Baris) */
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-content {
+        order: 2;
+        max-width: 100%;
+        flex-basis: auto;
+    }
+    .hero-image-container {
+        order: 1;
+        margin-bottom: var(--spacing-sm);
+        flex-basis: auto;
+    }
+    .avatar-hero {
+        width: 180px;
+        height: 180px;
+    }
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    /* About di Mobile (Kolom jadi Baris) */
+    .about-flex-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-image {
+        margin-bottom: 1.5rem;
+    }
+    .about-content {
+        flex: auto;
+    }
+
+    /* Kontak di Mobile */
+    .contact-links {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: center;
+    }
+}
